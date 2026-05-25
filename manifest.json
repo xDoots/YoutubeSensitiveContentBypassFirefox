@@ -1,0 +1,51 @@
+{
+  "manifest_version": 2,
+  "name": "YouTube Sensitive Content Bypass",
+  "version": "2.0",
+  "description": "Automatically closes the sensitive content warning on YouTube and YouTube Music.",
+
+  "permissions": [
+    "*://www.youtube.com/*",
+    "*://music.youtube.com/*"
+  ],
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.youtube.com/*",
+        "*://music.youtube.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "browser_action": {
+    "default_icon": {
+      "48": "icon.png"
+    },
+    "default_popup": "popup.html",
+    "default_title": "YouTube Sensitive Content Bypass"
+  },
+
+  "icons": {
+    "48": "icon.png"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "youtube-sensitive-content-bypass@local",
+      "data_collection_permissions": {
+        "required": ["none"],
+        "data_categories": [],
+        "description": "This extension does not collect, transmit, or store any user data."
+      }
+    }
+  }
+}
+
+
+
+
+
+
